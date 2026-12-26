@@ -10,8 +10,8 @@
   <link rel="icon" href="assets/butterfly.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/archivo.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/dm.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="main.js"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="main.js?v=3"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -27,6 +27,7 @@
         <a href="#speaking">Speaking</a>
         <a href="#events">Events</a>
         <a href="#media">Media</a>
+        <a href="#gallery">Gallery</a>
       </nav>
       <a class="btn book" href="https://cal.com/payzee/30min" target="_blank" rel="noopener">Book Payzee</a>
       <button type="button" class="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
@@ -161,6 +162,61 @@
       </div>
     </section>
 
+    <section class="gallery" id="gallery" aria-labelledby="gallery-heading">
+      <div class="wrap section">
+        <p class="kicker">Gallery</p>
+        <h2 id="gallery-heading">On stage <em>and beyond</em></h2>
+        <div class="photo-grid">
+          <a href="assets/gallery/riverside.webp" data-credit="Tim Hodges Photography">
+            <img src="assets/gallery/riverside-thumb.webp" width="900" height="676" loading="lazy" alt="Payzee speaking at a gathering overlooking the Thames">
+          </a>
+          <a href="assets/gallery/studio.webp">
+            <img src="assets/gallery/studio-thumb.webp" width="560" height="841" loading="lazy" alt="Payzee laughing during a studio portrait session">
+          </a>
+          <a href="assets/gallery/courtyard.webp">
+            <img src="assets/gallery/courtyard-thumb.webp" width="620" height="413" loading="lazy" alt="Payzee addressing an audience in an open-air courtyard">
+          </a>
+          <a href="assets/gallery/selfie.webp">
+            <img src="assets/gallery/selfie-thumb.webp" width="620" height="413" loading="lazy" alt="Payzee and a fellow attendee smiling for a selfie">
+          </a>
+        </div>
+        <div id="more-photos">
+          <div class="photo-grid">
+            <a href="assets/gallery/equality.webp" data-credit="Sabrina Marchionne">
+              <img src="assets/gallery/equality-thumb.webp" width="830" height="553" loading="lazy" alt="Payzee tossing a red Gender Equality cube into the air">
+            </a>
+            <a href="assets/gallery/meeting.webp" data-credit="Joe Short">
+              <img src="assets/gallery/meeting-thumb.webp" width="550" height="825" loading="lazy" alt="Payzee looking through papers at a meeting">
+            </a>
+            <a href="assets/gallery/sporting-equals.webp">
+              <img src="assets/gallery/sporting-equals-thumb.webp" width="640" height="427" loading="lazy" alt="Payzee on stage with guests at the Sporting Equals Awards">
+            </a>
+            <a href="assets/gallery/roundtable.webp">
+              <img src="assets/gallery/roundtable-thumb.webp" width="620" height="413" loading="lazy" alt="Payzee taking part in a Heroes of Tomorrow roundtable">
+            </a>
+          </div>
+          <div class="photo-grid">
+            <a href="assets/gallery/voice.webp">
+              <img src="assets/gallery/voice-thumb.webp" width="840" height="560" loading="lazy" alt="Payzee holding a board with the word ‘Voice’ written on it">
+            </a>
+            <a href="assets/gallery/archway.webp">
+              <img src="assets/gallery/archway-thumb.webp" width="540" height="720" loading="lazy" alt="Payzee standing beneath a stone archway">
+            </a>
+            <a href="assets/gallery/stage.webp" data-credit="Sabrina Marchionne">
+              <img src="assets/gallery/stage-thumb.webp" width="640" height="427" loading="lazy" alt="Payzee on stage in front of the Sustainable Development Goals emblem">
+            </a>
+            <a href="assets/gallery/together.webp" data-credit="Tim Hodges Photography">
+              <img src="assets/gallery/together-thumb.webp" width="640" height="480" loading="lazy" alt="Payzee with four guests at a riverside event">
+            </a>
+          </div>
+        </div>
+        <button type="button" class="gallery-toggle" aria-controls="more-photos" aria-expanded="false" hidden>
+          <span>View all 12 photos</span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+        </button>
+      </div>
+    </section>
+
     <section class="contact" id="book">
       <img class="contact-photo" src="assets/at-the-lectern.webp"
         srcset="assets/at-the-lectern-small.webp 820w, assets/at-the-lectern.webp 1740w"
@@ -183,6 +239,23 @@
       <span>© 2026 Payzee Mahmod</span>
     </div>
   </footer>
+  <dialog id="photo-viewer" aria-label="Photo gallery">
+    <div class="viewer-bar">
+      <span class="photo-count"></span>
+      <button type="button" class="close" aria-label="Close photo gallery" autofocus></button>
+    </div>
+    <div class="photo-frame"></div>
+    <button class="photo-step previous" type="button" aria-label="Previous photo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+    </button>
+    <div class="photo-info" aria-live="polite" aria-atomic="true">
+      <span class="photo-caption"></span>
+      <small class="photo-credit"></small>
+    </div>
+    <button class="photo-step next" type="button" aria-label="Next photo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+    </button>
+  </dialog>
   <dialog id="film" aria-labelledby="video-title">
     <div class="dialog-top"><h2 id="video-title">A survivor’s plea to end child marriage</h2><button class="close" aria-label="Close video"></button></div>
     <div class="video-slot"></div>
@@ -192,6 +265,7 @@
   <dialog id="credits" aria-labelledby="credits-title">
     <div class="dialog-top"><h2 id="credits-title">Credits</h2><button class="close" aria-label="Close credits"></button></div>
     <p>Portraits and event photographs courtesy of Payzee Mahmod.</p>
+    <p>Additional photography by Tim Hodges Photography, Sabrina Marchionne and Joe Short.</p>
     <p>Talk and video still via <a href="https://www.youtube.com/watch?v=GkH0jZPLB5M" target="_blank" rel="noopener">TEDx Talks</a>. Testimonial excerpt via <a href="https://greatbritishspeakers.co.uk/talents/payzee-mahmod-speaker/" target="_blank" rel="noopener">Great British Speakers</a>.</p>
     <p>Organisation marks identify appearances and coverage. They belong to their respective owners.</p>
   </dialog>

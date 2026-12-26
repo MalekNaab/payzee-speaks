@@ -59,3 +59,84 @@ document.querySelectorAll('dialog').forEach(box => {
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) box.close()
   })
 })
+
+// Without JavaScript every thumbnail links straight to the full photograph.
+const galleryToggle = document.querySelector('.gallery-toggle')
+const morePhotos = document.querySelector('#more-photos')
+const photos = [...document.querySelectorAll('.photo-grid a')]
+const viewer = document.querySelector('#photo-viewer')
+const frame = viewer.querySelector('.photo-frame')
+let currentPhoto = 0
+
+morePhotos.hidden = true
+galleryToggle.hidden = false
+galleryToggle.addEventListener('click', () => {
+  const expanded = morePhotos.hidden
+  morePhotos.hidden = !expanded
+  galleryToggle.setAttribute('aria-expanded', String(expanded))
+  galleryToggle.querySelector('span').textContent = expanded ? 'Show fewer photos' : 'View all ' + photos.length + ' photos'
+  if (expanded) {
+    morePhotos.querySelector('a').focus({preventScroll:true})
+    morePhotos.scrollIntoView({block:'start'})
+  } else {
+    document.querySelector('#gallery').scrollIntoView({block:'start'})
+  }
+})
+
+function displayPhoto(index) {
+  currentPhoto = (index + photos.length) % photos.length
+  const link = photos[currentPhoto]
+  const thumb = link.querySelector('img')
+  const count = String(currentPhoto + 1).padStart(2, '0') + ' / ' + photos.length
+  viewer.querySelector('.photo-count').textContent = count
+  viewer.querySelector('.photo-caption').textContent = thumb.alt
+  viewer.querySelector('.photo-credit').textContent = link.dataset.credit ? 'Photo by ' + link.dataset.credit : ''
+
+  // Keep a preview visible while the original loads, even on a slow connection.
+  const preview = new Image()
+  preview.src = thumb.src
+  preview.alt = thumb.alt
+  frame.replaceChildren(preview)
+  const full = new Image()
+  full.alt = thumb.alt
+  full.onload = () => preview.replaceWith(full)
+  full.src = link.href
+}
+
+if (viewer.showModal) {
+  photos.forEach((link, index) => {
+    link.setAttribute('aria-haspopup', 'dialog')
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      displayPhoto(index)
+      viewer.showModal()
+    })
+  })
+}
+viewer.querySelector('.previous').addEventListener('click', () => displayPhoto(currentPhoto - 1))
+viewer.querySelector('.next').addEventListener('click', () => displayPhoto(currentPhoto + 1))
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    event.preventDefault()
+    displayPhoto(currentPhoto + (event.key === 'ArrowRight' ? 1 : -1))
+  }
+})
+let swipeStart
+frame.addEventListener('touchstart', event => {
+  swipeStart = event.touches.length === 1 ? event.touches[0] : null
+}, {passive:true})
+frame.addEventListener('touchcancel', () => { swipeStart = null })
+frame.addEventListener('touchend', event => {
+  if (!swipeStart || event.touches.length) return
+  const dx = event.changedTouches[0].clientX - swipeStart.clientX
+  const dy = event.changedTouches[0].clientY - swipeStart.clientY
+  swipeStart = null
+  if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+    displayPhoto(currentPhoto + (dx < 0 ? 1 : -1))
+  }
+}, {passive:true})
+viewer.addEventListener('close', () => {
+  frame.replaceChildren()
+  swipeStart = null
+})
