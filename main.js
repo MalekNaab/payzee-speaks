@@ -1,6 +1,7 @@
 const menu = document.querySelector('.menu')
 const nav = document.querySelector('#nav')
 const header = document.querySelector('.site-header')
+const motion = matchMedia('(prefers-reduced-motion: no-preference)')
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open))
   menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
@@ -84,6 +85,8 @@ galleryToggle.addEventListener('click', () => {
 })
 
 function displayPhoto(index) {
+  // Use the requested step before wrapping from the last photo to the first.
+  const direction = Math.sign(index - currentPhoto)
   currentPhoto = (index + photos.length) % photos.length
   const link = photos[currentPhoto]
   const thumb = link.querySelector('img')
@@ -92,11 +95,25 @@ function displayPhoto(index) {
   viewer.querySelector('.photo-caption').textContent = thumb.alt
   viewer.querySelector('.photo-credit').textContent = link.dataset.credit ? 'Photo by ' + link.dataset.credit : ''
 
-  // Keep a preview visible while the original loads, even on a slow connection.
+  // Animate the container so switching from preview to full resolution is seamless.
+  const shot = document.createElement('div')
+  shot.className = 'photo-shot'
   const preview = new Image()
   preview.src = thumb.src
   preview.alt = thumb.alt
-  frame.replaceChildren(preview)
+  shot.append(preview)
+  const previous = frame.lastElementChild
+  if (viewer.open && previous && motion.matches) {
+    frame.style.setProperty('--step', direction)
+    previous.classList.add('leaving')
+    previous.setAttribute('aria-hidden', 'true')
+    previous.onanimationend = () => previous.remove()
+    // Drop any earlier transition if the visitor moves through several photos quickly.
+    frame.replaceChildren(previous, shot)
+  } else {
+    shot.classList.add('opening')
+    frame.replaceChildren(shot)
+  }
   const full = new Image()
   full.alt = thumb.alt
   full.onload = () => preview.replaceWith(full)
@@ -140,3 +157,20 @@ viewer.addEventListener('close', () => {
   frame.replaceChildren()
   swipeStart = null
 })
+
+// Content is visible by default. Only introduce an element on its first visit.
+if (motion.matches && 'IntersectionObserver' in window) {
+  const entrances = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      entrances.unobserve(entry.target)
+      entry.target.setAttribute('data-entered', '')
+    }
+  }, {rootMargin: '0px 0px 8px'})
+  document.querySelectorAll([
+    '.story-photo', '.story-copy', '.thread', '.impact > div:first-child',
+    '.milestones article', '.speak-left', '.talks', '.words',
+    '.events-grid > div', '.media > h2', '.media-grid > *',
+    '.gallery h2', '.photo-grid a', '.contact .wrap'
+  ].join(',')).forEach(element => entrances.observe(element))
+}

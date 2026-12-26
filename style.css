@@ -41,6 +41,7 @@ nav a:hover:after,nav a[aria-current]:after,footer a:hover:after,footer button:h
 .roles{gap:1em;color:var(--gold)}
 .roles i{width:4px;height:4px;border-radius:100%;background:currentColor;display:block}
 h1{font:850 clamp(5.5rem,8.6vw,8.8rem)/.86 var(--display);text-transform:uppercase;letter-spacing:-.045em;margin:.27em 0 0 -.043em}
+h1 span{display:block}
 .hero blockquote{font:italic 400 clamp(1.9rem,2.48vw,2.8rem)/1.11 var(--serif);letter-spacing:-.02em;margin: .93em 0 0 -.03em}
 .hero blockquote span{display:block}
 .actions{gap:2rem;margin-top:2.25rem}
@@ -191,7 +192,9 @@ dialog .text-link{border-color:var(--gold);margin-right:1rem}
 .viewer-bar .close:before{transform:translateY(-50%) rotate(45deg)}
 .viewer-bar .close:after{transform:translateY(-50%) rotate(-45deg)}
 .photo-count{font-size:.95rem;letter-spacing:.12em;font-variant-numeric:tabular-nums;color:var(--gold)}
-.photo-frame{grid-area:image;height:100%;min-height:0;touch-action:pan-y pinch-zoom;user-select:none}
+.photo-frame{grid-area:image;position:relative;overflow:hidden;height:100%;min-height:0;touch-action:pan-y pinch-zoom;user-select:none}
+.photo-shot{position:absolute;inset:0}
+.photo-shot.leaving{opacity:0;pointer-events:none}
 .photo-frame img{height:100%;width:100%;object-fit:contain}
 .photo-info{grid-area:caption;text-align:center;padding:0 0 .7rem;line-height:1.4;font-size:1rem;min-height:3.85rem;text-wrap:balance}
 .photo-credit{display:block;color:var(--gold);font-size:.85rem;margin-top:.3rem}
@@ -359,6 +362,71 @@ dialog .text-link{border-color:var(--gold);margin-right:1rem}
   .actions .btn{padding:.85em .96em}
   .hero blockquote{font-size:1.5rem}
   .logos{gap:1.5rem 6%}
+}
+/* One-off entrances and short transitions, with no dependency on motion for visibility. */
+@keyframes rise{
+  from{opacity:0;translate:0 var(--rise,18px)}
+}
+@keyframes name-in{
+  from{opacity:0;transform:translateY(43%);clip-path:inset(0 -2% 52%)}
+  to{opacity:1;transform:translateY(0);clip-path:inset(-8% -2% -8%)}
+}
+@keyframes settle{
+  from{transform:scale(1.055);opacity:.75}
+}
+@keyframes ink-line{
+  from{stroke-dashoffset:1}
+  to{stroke-dashoffset:0}
+}
+@keyframes fade-in{from{opacity:0}}
+@keyframes photo-in{
+  from{transform:translateX(calc(var(--step) * 100%))}
+  to{transform:translateX(0)}
+}
+@keyframes photo-out{
+  from{opacity:1;transform:translateX(0)}
+  to{opacity:.55;transform:translateX(calc(var(--step) * -100%))}
+}
+@media(prefers-reduced-motion:no-preference){
+  :root{--ease-out:cubic-bezier(.2,.75,.25,1)}
+  .hero-image{transform-origin:74% 36%;animation:settle 1.25s var(--ease-out) backwards}
+  .roles{--rise:10px;animation:rise .55s var(--ease-out) backwards}
+  h1 span{animation:name-in .68s var(--ease-out) .06s backwards}
+  h1 span+span{animation-delay:.15s}
+  .hero blockquote{animation:rise .58s var(--ease-out) .24s backwards}
+  .actions{animation:rise .5s var(--ease-out) .33s backwards}
+  .brand img{transition:transform .45s var(--ease-out)}
+  .brand:is(:hover,:focus-visible) img{transform:rotate(-5deg) translateY(-2px)}
+
+  [data-entered]:not(.thread){animation:rise .6s var(--ease-out) var(--delay,0s) backwards}
+  [data-entered]:focus-within,.actions:focus-within{opacity:1!important;translate:none!important}
+  .story-copy,.talks,.articles,.dates{--delay:.085s}
+  .story-photo{overflow:hidden}
+  .story-photo[data-entered] img{animation:settle 1s var(--ease-out) backwards}
+  .thread[data-entered] path{stroke-dasharray:1;animation:ink-line 1.25s ease-in-out backwards}
+  .thread[data-entered] img{--rise:9px;animation:rise .55s var(--ease-out) .35s backwards}
+  .thread[data-entered] img:last-child{animation-delay:.65s}
+  .photo-grid a:nth-child(2){--delay:.065s}
+  .photo-grid a:nth-child(3){--delay:.13s}
+  .photo-grid a:nth-child(4){--delay:.195s}
+  .gallery-toggle svg{transition:transform .25s var(--ease-out)}
+  .photo-grid a::after{transition:opacity .2s,scale .3s var(--ease-out)}
+  .photo-grid a:hover::after{scale:1.1}
+
+  nav.show{--rise:-10px;animation:rise .23s var(--ease-out)}
+  details[open] > p{--rise:6px;animation:rise .28s var(--ease-out)}
+  dialog[open]::backdrop{animation:fade-in .22s ease-out}
+  dialog[open]:not(#photo-viewer){--rise:12px;animation:rise .25s var(--ease-out)}
+  .photo-shot{animation:photo-in .36s cubic-bezier(.32,.68,.25,1) both}
+  .photo-shot.leaving{animation-name:photo-out}
+  .photo-shot.opening:not(.leaving){animation:fade-in .24s ease-out}
+  .photo-step{transition:background .2s,color .2s,border-color .2s}
+  .photo-step svg{transition:transform .24s var(--ease-out)}
+  .previous:hover svg{transform:translateX(-3px)}
+  .next:hover svg{transform:translateX(3px)}
+}
+@media(max-width:740px) and (prefers-reduced-motion:no-preference){
+  .hero-image{transform-origin:50% 20%}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
