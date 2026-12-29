@@ -1,6 +1,6 @@
 # Payzee Speaks
 
-A responsive website concept for Payzee Mahmod. This is a design preview for review. The original website remains at [payzeespeaks.com](https://payzeespeaks.com/).
+Payzee Mahmod’s website is live at [www.payzeespeaks.com](https://www.payzeespeaks.com/).
 
 ## Run locally
 
@@ -8,7 +8,11 @@ Run `python3 -m http.server 8000` from the repository root and open [localhost:8
 
 ## Publishing
 
-GitHub Pages serves the root of the main branch. Keep asset paths relative so the preview also works under the project URL. The preview asks search engines not to index it. The booking links point to Payzee’s real calendar.
+GitHub Pages serves the root of the main branch. Keep asset paths relative. The booking links point to Payzee’s real calendar.
+
+## Search indexing
+
+The homepage uses [https://www.payzeespeaks.com/](https://www.payzeespeaks.com/) as its canonical URL. The [robots.txt file](https://www.payzeespeaks.com/robots.txt) allows crawling and points to the [sitemap](https://www.payzeespeaks.com/sitemap.xml). The sections share one page, so only the homepage belongs in the sitemap. Add any future standalone public pages using their canonical HTTPS URLs.
 
 ## Credits
 
