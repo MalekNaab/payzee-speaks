@@ -23,10 +23,16 @@ document.addEventListener('keydown', e => {
 matchMedia('(max-width:950px)').addEventListener('change', () => setMenu(false))
 const anchors = [...nav.querySelectorAll('a')]
 const destinations = anchors.map(a => document.querySelector(a.hash))
+const bookLink = header.querySelector('.book')
+const contact = document.querySelector('#book')
 function updateNav() {
   const cursor = header.offsetHeight + 80
   const index = destinations.findLastIndex(section => section.getBoundingClientRect().top <= cursor)
-  const inContact = document.querySelector('#book').getBoundingClientRect().top <= cursor
+  // On taller screens the final section can't scroll all the way to the header.
+  const inContact = contact.getBoundingClientRect().top <= cursor ||
+    window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
+  if (inContact) bookLink.setAttribute('aria-current','location')
+  else bookLink.removeAttribute('aria-current')
   anchors.forEach((a,i) => {
     if (index === i && !inContact) a.setAttribute('aria-current','location')
     else a.removeAttribute('aria-current')
@@ -169,7 +175,8 @@ if (motion.matches && 'IntersectionObserver' in window) {
   }, {rootMargin: '0px 0px 8px'})
   document.querySelectorAll([
     '.story-photo', '.story-copy', '.thread', '.impact > div:first-child',
-    '.milestones article', '.speak-left', '.talks', '.words',
+    '.milestones article', '.work-intro', '.services article', '.booking-details',
+    '.speak-left', '.talks', '.words',
     '.events-grid > div', '.media > h2', '.media-grid > *',
     '.gallery h2', '.photo-grid a', '.contact .wrap'
   ].join(',')).forEach(element => entrances.observe(element))
